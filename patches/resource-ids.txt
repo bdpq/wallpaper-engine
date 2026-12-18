@@ -1,0 +1,25 @@
+================================================================================
+新增资源 id：browse_action_apply_playlist = 0x7f090291
+必须在以下三处同步添加，否则运行时找不到 id 或回编译失败
+================================================================================
+
+【1】res/values/ids.xml
+在 id 声明区追加：
+    <item type="id" name="browse_action_apply_playlist" />
+
+【2】res/values/public.xml
+在 type="id" 的最后一条（x_right = 0x7f090290）之后追加：
+    <public type="id" name="browse_action_apply_playlist" id="0x7f090291" />
+说明：public.xml 固定 id，防止回编译时 id 漂移。
+
+【3】smali/io/wallpaperengine/weclient/R$id.smali
+在字段区追加（x_right 字段之后）：
+    .field public static browse_action_apply_playlist:I = 0x7f090291
+
+================================================================================
+附：兼容性处理（apktool 2.9.3 + target 37）
+回编译若报 _generated_res_locale_config.xml / android:defaultLocale 错误：
+  - 从 AndroidManifest.xml 删除 android:localeConfig 属性
+  - 移走 res/xml/_generated_res_locale_config.xml 到 mod 目录之外
+  注意：备份文件不可留在 res/ 下，否则会被当资源扫描导致冲突
+================================================================================

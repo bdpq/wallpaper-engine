@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  改造后的播放列表菜单（res/menu/menu_playlist.xml）
+  第 4 行为新增的「应用播放列表为动态壁纸」按钮
+  其余为原版内容
+-->
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- ★ 新增：播放按钮，icon 用原 APK 自带资源，title 复用已有字符串 -->
+    <item android:icon="@drawable/ic_baseline_playlist_play_24" android:id="@id/browse_action_apply_playlist" android:title="@string/apply_wallpaper" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_baseline_restore_24" android:id="@id/browse_action_restore_playlist_durations" android:visible="false" android:title="@string/playlist_reset_times" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_baseline_delete_24" android:id="@id/browse_action_playlist_clear" android:title="@string/browse_clear" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_baseline_build_24" android:id="@id/browse_action_playlist_settings" android:title="@string/browse_settings" app:showAsAction="ifRoom" />
+</menu>

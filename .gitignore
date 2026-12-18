@@ -1,0 +1,45 @@
+# ============================================================
+# Wallpaper Engine 安卓客户端 - 分析/改造项目 .gitignore
+# 仓库仅保留文档、补丁脚本；二进制、中间产物、密钥一律不入库
+# ============================================================
+
+# ---- 原始与构建产物 APK（均 > 100MB，超 GitHub 单文件限制） ----
+*.apk
+
+# ---- 反编译/回编译中间产物（体积巨大且可复现） ----
+apk_analysis/
+mod/
+verify_full/
+verify_decode/
+
+# ---- 第三方工具链（可自行下载，不入库） ----
+apktool.jar
+build-tools/
+lib/
+bin/
+*.jar
+
+# ---- 签名密钥（安全！绝不入库） ----
+*.keystore
+*.jks
+debug.keystore
+
+# ---- DEX / native 库二进制 ----
+*.dex
+*.so
+
+# ---- WorkBuddy 内部数据 ----
+.workbuddy/
+
+# ---- WorkBuddy 会话产物 ----
+*.miora
+
+# ---- 截图等二进制 ----
+*.png
+*.jpg
+*.jpeg
+
+# ---- 系统临时文件 ----
+Thumbs.db
+desktop.ini
+.DS_Store
